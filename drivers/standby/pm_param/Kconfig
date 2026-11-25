@@ -1,0 +1,55 @@
+#
+# Allwinner PM Param driver configuration
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# NOTE: This subdirectory has its own Kconfig independent of the
+# parent bsp/drivers/standby/Kconfig, which restricts to (ARM || ARM64).
+# V821 uses RISC-V RV32, so this driver cannot depend on ARM/ARM64.
+#
+
+config AW_STANDBY_PM_PARAM
+	tristate "Allwinner Standby PM Parameter Driver"
+	depends on AW_BSP && PM
+	default n
+	help
+	  Say Y here to enable the Allwinner standby PM parameter driver
+	  framework. This driver reads Boot0 DRAM training parameters
+	  and stores them in a shared memory region accessible to the
+	  E907 RTOS coprocessor for use during DRAM self-refresh/restore
+	  in system suspend.
+
+	  This driver does NOT depend on (ARM || ARM64) and supports
+	  RISC-V platforms such as V821 (sun300iw1p1).
+
+	  When in doubt, say "N".
+
+if AW_STANDBY_PM_PARAM
+
+choice
+	prompt "Allwinner PM Param Platform Driver"
+	default AW_STANDBY_PM_PARAM_SUN300IW1P1 if ARCH_SUN300IW1P1
+	depends on AW_STANDBY_PM_PARAM
+
+config AW_STANDBY_PM_PARAM_SUN252IW1
+	bool "sun252iw1 (V861)"
+	depends on AW_STANDBY_PM_MSGBOX
+	help
+	  V861 platform PM parameter driver. Uses msgbox notification
+	  to signal DRAM parameter readiness to the coprocessor.
+
+config AW_STANDBY_PM_PARAM_SUN300IW1P1
+	bool "sun300iw1p1 (V821/V521)"
+	# v1.3+: No msgbox dependency — parameter transfer uses synchronous
+	# E906-side override in pm_cpus_enter() instead of msgbox notification.
+	help
+	  V821/V521 platform PM parameter driver for sun300iw1p1.
+	  DRAM parameters are obtained from Boot0 (direct memory read)
+	  or device tree fallback, written to shared memory, and
+	  synchronously read by the E907 RTOS in pm_cpus_enter().
+
+	  This driver does NOT use msgbox notification for parameter
+	  transfer (v1.3 synchronous override scheme).
+
+endchoice
+
+endif # AW_STANDBY_PM_PARAM

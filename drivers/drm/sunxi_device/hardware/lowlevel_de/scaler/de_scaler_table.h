@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: GPL-2.0-only
+ * Copyright (C) 2020-2026 Allwinner Technology Co., Ltd.
+ */
+/*
+ * Allwinner SoCs display driver.
+ * File name   :       de_scaler_table.h
+ * Description :       display engine 2.0 vsu/gsu common fir table
+ * information
+ * History     :       2014/03/26  vito cheng  v0.1  Initial version
+ */
+
+#ifndef _DE_SCALER_TABLE_H_
+#define _DE_SCALER_TABLE_H_
+
+#include "linux/types.h"
+
+#define VSU_ZOOM0_SIZE	1
+#define VSU_ZOOM1_SIZE	8
+#define VSU_ZOOM2_SIZE	4
+#define VSU_ZOOM3_SIZE	1
+#define VSU_ZOOM4_SIZE	1
+#define VSU_ZOOM5_SIZE	1
+
+#define VSU_PHASE_NUM 32
+#define GSU_PHASE_NUM 16
+
+extern u32 lan2coefftab16[256];
+extern u32 lan3coefftab32_left[512];
+extern u32 lan3coefftab32_right[512];
+extern u32 lan2coefftab32[512];
+extern u32 bicubic8coefftab32_left[512];
+extern u32 bicubic8coefftab32_right[512];
+extern u32 bicubic4coefftab32[512];
+
+#endif /* #ifndef _DE_SCALER_TABLE_H_ */

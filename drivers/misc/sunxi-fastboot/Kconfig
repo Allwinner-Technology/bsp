@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Allwinner fastboot services configuration
+#
+
+menu "Fastboot Services"
+	depends on AW_BSP
+
+config AW_FASTBOOT_PANIC_DUMPER
+  tristate "Fastboot Panic Dumper"
+  depends on PRINTK
+  help
+    Enable Allwinner Fastboot panic dumper functionality.
+    This driver registers a kernel message dumper that captures and
+    outputs kernel logs through UART when the system encounters a panic.
+    It uses the UART address specified in the earlyprintk boot parameter.
+
+    The panic dumper helps in debugging system crashes by preserving
+    kernel logs that would otherwise be lost when the system resets.
+
+    To use this feature, ensure you have set the earlyprintk parameter
+    with the correct UART address in your boot command line.
+
+config AW_FASTBOOT_PANIC_DUMP_RTOS
+  bool "Fastboot Panic Dumper RTOS Log Support"
+  depends on AW_FASTBOOT_PANIC_DUMPER
+  depends on AW_RPROC_ENHANCED_TRACE
+  help
+    Enable RTOS log dumping support for the Fastboot panic dumper.
+    When enabled, this option allows the panic dumper to also capture
+    and output RTOS (Real-Time Operating System) logs during a system panic.
+
+    This is particularly useful for debugging issues that involve
+    interactions between the Linux kernel and the RTOS running on
+    Allwinner platforms.
+
+endmenu

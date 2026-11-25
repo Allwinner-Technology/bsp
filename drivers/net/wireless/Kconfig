@@ -1,0 +1,12 @@
+menu "Wireless LAN"
+	depends on !S390
+	depends on NET
+
+if WLAN
+
+source "$(BSP_TOP)drivers/net/wireless/aic8800/Kconfig"
+source "$(BSP_TOP)drivers/net/wireless/v821_fmac/Kconfig"
+source "$(BSP_TOP)drivers/net/wireless/v821_smac/Kconfig"
+endif
+
+endmenu

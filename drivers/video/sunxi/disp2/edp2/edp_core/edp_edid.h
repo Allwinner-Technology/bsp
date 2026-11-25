@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: GPL-2.0-only
+ * Copyright (C) 2020-2026 Allwinner Technology Co., Ltd.
+ */
+/*
+ * edp_edid.h
+ */
+
+#ifndef __EDP_EDID_H__
+#define __EDP_EDID_H__
+
+#include "edp_core.h"
+#include "../../include/disp_edid.h"
+#include <linux/types.h>
+
+struct edid *edp_edid_get(u32 sel);
+s32 edp_edid_put(struct edid *edid);
+u8 *edp_edid_displayid_extension(struct edid *edid);
+u8 *edp_edid_cea_extension(struct edid *edid);
+s32 edp_edid_cea_revision(u8 *cea);
+s32 edp_edid_cea_tag(u8 *cea);
+s32 edp_edid_cea_db_offsets(u8 *cea, s32 *start, s32 *end);
+
+#endif

@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: GPL-2.0-only
+ * Copyright (C) 2020-2026 Allwinner Technology Co., Ltd.
+ */
+/*
+ * Hawkview ISP - sun65IW1_vin_cfg.h module
+ */
+
+#ifndef _SUN65IW1_VIN_CFG_H_
+#define _SUN65IW1_VIN_CFG_H_
+
+#define CSI_CCU_REGS_BASE			0x04800000
+#define CSI_TOP_REGS_BASE			0x04800800
+
+#define CSI0_REGS_BASE				0x04820000
+#define CSI1_REGS_BASE				0x04821000
+#define CSI2_REGS_BASE				0x04822000
+
+#define ISP_REGS_BASE				0x04900000
+
+#define VIPP0_REGS_BASE				0x04910000
+#define VIPP1_REGS_BASE				0x04910400
+#define VIPP2_REGS_BASE				0x04910800
+#define VIPP3_REGS_BASE				0x04910C00
+
+#define CSI_DMA0_REG_BASE			0x04830000
+#define CSI_DMA1_REG_BASE			0x04831000
+#define CSI_DMA2_REG_BASE			0x04832000
+#define CSI_DMA3_REG_BASE			0x04833000
+
+#define GPIO_REGS_VBASE				0x02000000
+
+#define VIN_MAX_DEV			16
+#define VIN_MAX_CSI			3
+#define VIN_MAX_TDM			1
+#define VIN_MAX_CCI			3
+#define VIN_MAX_MIPI		3
+#define VIN_MAX_ISP			7
+#define VIN_MAX_SCALER		16
+#define VIN_MAX_PINCTRL		3
+
+#define MAX_CH_NUM			4
+
+#define ISP_IOMMU_MASTER	0
+#define CSI_IOMMU_MASTER	1
+
+#endif /* _SUN65IW1_VIN_CFG_H_ */
